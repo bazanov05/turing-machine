@@ -7,7 +7,7 @@ class Tape:
         """Initializes the tape with starting content, head position, and a blank symbol."""
         self.__head_pos = head_pos
 
-        self.__cells = defaultdict(lambda: blank)
+        self.__cells = defaultdict(lambda: blank)   # make blank a default value in dict 
         for index in range(len(initial_content)):
             self.__cells[index] = initial_content[index]
         
@@ -25,16 +25,18 @@ class Tape:
         """Moves the head left ('L'), right ('R'), or keeps it in place ('*')."""
         match direction:
             case "L":
-                self.__head_pos -= 1
+                self.__head_pos -= 1    # move to Left = head - 1
             case "R":
-                self.__head_pos += 1
-            case _:
+                self.__head_pos += 1    # move to the Right = head + 1
+            case _:     # default case - do not move
                 pass
 
     def __str__(self) -> str:
         """Returns a string representation of the recorded tape segment."""
         result = ""
 
+        # we want to show the symbols in order the are on the tape
+        # not in the order they were added to __cells (handle negative indeces)
         all_indeces = list(self.__cells.keys()) + [self.__head_pos]
         min_index = min(all_indeces)
         max_index = max(all_indeces)
