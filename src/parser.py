@@ -41,6 +41,8 @@ class TransitionParser:
             raise IsADirectoryError(f"{self.__filename} is a dir, not a file")
         except PermissionError:
             raise PermissionError("You do not have rights to open this file")
+        except ValueError:
+            raise 
         except Exception as e:
             raise RuntimeError(f"Unexpected error: {e}")
     
