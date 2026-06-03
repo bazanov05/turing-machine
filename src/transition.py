@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-@dataclass
+@dataclass(frozen=True)     # rule cannot change after being created
 class TransitionRule:
     """Represents a single transition rule for a Turing machine."""
     current_state: str
