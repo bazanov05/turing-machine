@@ -1,0 +1,6 @@
+init 0 0 R init
+init 1 1 R seen_one
+seen_one 0 0 R init
+seen_one 1 1 R seen_two
+seen_two 0 0 R init
+seen_two 1 1 * halt

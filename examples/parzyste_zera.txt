@@ -1,0 +1,5 @@
+init 1 1 R init
+init 0 0 R odd
+odd 1 1 R odd
+odd 0 0 R init
+init _ _ * halt
