@@ -27,7 +27,7 @@ A Python implementation of a nondeterministic Turing Machine (NTM) simulator tha
 │   └── main.py             # CLI entry point
 ├── examples/               # Example Turing machines (rules files)
 ├── tests/                  # Unit tests (pytest)
-├── attachments/            # Project artifacts and report
+├── .gitignore
 └── README.md
 ```
 
@@ -68,41 +68,7 @@ current_state current_symbol new_symbol direction new_state
 * `direction`: `L` (left), `R` (right), or `*` (stay)
 * Halting states: Any state starting with `halt` (e.g., `halt`, `halt_accept`)
 
-## Class Diagram (UML)
-
-```text
-TuringMachine
--rules: TransitionTable
--max_steps: int
-+run(tape: Tape) : list
-
-TransitionTable
--rules: dict
-+add_rule(rule)
-+get_rules(state, sym) : list
-
-Tape
--cells: defaultdict
--head_pos: int
-+read() : str
-+write(sym)
-+move(dir)
-+copy() : Tape
-+get_display() : str
-
-TransitionRule
--current_state
--current_symbol
--new_symbol
--direction
--new_state
-
-TransitionParser
--filename: str
-+create_transition_table() : TransitionTable
-```
-
-Relationships:
+## Relationships:
 
 * `TuringMachine` uses `TransitionTable`
 * `TransitionParser` builds `TransitionTable`
